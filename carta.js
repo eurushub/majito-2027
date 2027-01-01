@@ -43,7 +43,7 @@ function decorate() {
     cover:[[13,7],[74,6],[90,16],[21,67],[82,79],[9,91],[59,75],[91,90],[41,9]],
     open:[[31,12],[73,9],[85,26],[29,44],[65,40],[47,55],[83,88]],
     party:[[17,9],[80,12],[12,29],[88,24],[32,33],[65,31],[12,74],[88,75]],
-    head:[[15,28],[57,43],[83,23]],feet:[[16,26],[75,30],[89,14]]
+    head:[[15,28],[57,43],[83,23]],feet:[[11,28],[73,33],[80,22]]
   };
   for(const [name,points] of Object.entries(highlights)){
     points.forEach(([x,y],i)=>{
@@ -152,9 +152,39 @@ function show(id) {
   $('#'+id+' h1, #'+id+' button')?.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
+// Una sola pista para todas las escenas. El primer toque habilita el audio.
+const music = $('#music'), sound = $('#sound');
+let fadeId, musicStarted = false;
+function updateSound(){
+  const active = !music.paused && !music.error;
+  sound.classList.toggle('on',active);
+  sound.title = active ? 'Pausar música' : 'Reproducir música';
+  sound.setAttribute('aria-label',sound.title);
+  if (!active) cancelAnimationFrame(fadeId);
+}
+function playMusic(){
+  sound.hidden=false;
+  if (music.error) music.load();
+  music.volume = 0.04;
+  music.play().then(()=>{
+    cancelAnimationFrame(fadeId);
+    const begin = performance.now();
+    function fade(t){
+      if(music.paused) return;
+      const progress = Math.min(1, Math.max(0,(t-begin)/1800));
+      music.volume = 0.04 + 0.29*progress;
+      if(progress<1) fadeId=requestAnimationFrame(fade);
+    }
+    fadeId=requestAnimationFrame(fade);
+  }).catch(updateSound);
+}
+for (const event of ['play','pause','error']) music.addEventListener(event,updateSound);
+sound.onclick=()=> music.paused || music.error ? playMusic() : music.pause();
+
 function reveal() {
   if(phase!=='initial')return;
   phase='lifting';
+  if (!musicStarted) { musicStarted = true; playMusic(); }
   $('.cover').classList.add('go');
   const b=$('.cover').getBoundingClientRect();
   burst(b.left+b.width*.5,b.top+b.height*.78,55,rose,30,true);

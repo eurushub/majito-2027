@@ -9,6 +9,16 @@
   <script src="./carta.js" defer></script>
 </head>
 <body>
+<audio id="music" src="./assets/fondo.mp3" preload="auto" loop></audio>
+<button id="sound" hidden type="button" aria-label="Reproducir música" title="Reproducir música">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M2 9h4l6-5v16l-6-5H2Z"/>
+    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+      <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5a9.5 9.5 0 0 1 0 14"/>
+      <path class="silent" d="M16 9l6 6m0-6-6 6"/>
+    </g>
+  </svg>
+</button>
 <div class="sky" aria-hidden="true"><div id="lights"></div><div id="petals"></div></div>
 <main><article>
 <section id="initial">
@@ -27,7 +37,7 @@
   <p>Que este nuevo año te regale momentos bonitos, personas sinceras y muchas razones para ser feliz. Y, sobre todo, que nunca dejes de reír. :)))</p>
   <p class="signature"><strong>Con mucho cariño,<br>Sara, Sora y ChatGPT 6. <button id="wish" aria-label="Lanzar corazones" title="Lanzar corazones">♡</button></strong></p>
 </div>
-<div class="pic feet"></div><footer><button id="again">↻ Volver a abrir</button></footer></section>
+<div class="pic feet"><img src="./assets/salchipapas.webp" width="1774" height="887" alt="Kei sostiene una papa frita y un vasito de kétchup. Tadashi comparte con él una bandeja de salchipapas junto a los dos cuervitos."></div><footer><button id="again">↻ Volver a abrir</button></footer></section>
 </article></main><canvas aria-hidden="true"></canvas>
 </body>
 </html>

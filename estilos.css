@@ -42,12 +42,13 @@ article{position:relative;border-radius:3cqw;overflow:hidden;box-shadow:0 24px 6
   background-position:var(--x,-.94cqw) var(--y,-.94cqw);
 }
 .cover {height:114.66cqw;cursor:pointer}
-.open, .head, .feet {--x:-103.196cqw}
+.open, .head {--x:-103.196cqw}
 .open {height:140.4cqw}
 .party, .head {--y:-142.858cqw}
 .party {height:116.15cqw}
 .head {height:34.6cqw}
-.feet {--y:-215.41cqw;height:45.45cqw}
+.feet {background:none}
+.feet img {display:block;width:100%;height:auto}
 footer{padding:2cqw 0 4cqw;background:linear-gradient(#ffd6bd,#ffede0);position:relative}
 footer:before{content:"";position:absolute;bottom:99%;left:0;right:0;height:.85cqw;background:linear-gradient(transparent,#ffd6bd)}
 time{display:block;font: bold 8.8cqw/1.1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.035em}
@@ -131,4 +132,19 @@ p:nth-of-type(4){animation-delay:.42s!important}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
   #petals,.glint,.wax,.aura,.go:after,.open:after{display:none}
+}
+
+/* Control de música independiente del sobre y la hoja. */
+#sound {
+  position:fixed;z-index:5;
+  right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+  display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;
+  color:#fff1d3;background:#831730f5;border:1px solid #ffe3ac;
+  box-shadow:0 3px 12px #360d2055,inset 0 1px 4px #ffcfbb44;
+}
+#sound svg{width:22px;height:22px;margin:0}
+#sound:focus-visible{outline:3px solid #fff2bc;outline-offset:3px}
+#sound.on .silent,#sound:not(.on) .waves{display:none}
+@media(max-width:670px){
+  body:has(#sound:not([hidden])) {padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 }
