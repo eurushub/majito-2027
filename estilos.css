@@ -1,0 +1,67 @@
+@font-face{font-family:Carta;src:url(./assets/caveat.ttf)}
+:root{--art:url(./assets/escenas.webp);color:#561b20;background:#451522}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:12px 0;background:radial-gradient(ellipse at top,#ffc6ac77,transparent 65%)}
+body:before{content:"";position:fixed;inset:-55px;z-index:-1;background:var(--art) left top/210% auto;filter:blur(42px) brightness(.55)}
+main{width:min(100%,532px,max(318px,calc((100svh - 38px) * .676)));container-type:inline-size}
+article{position:relative;border-radius:3cqw;overflow:hidden;box-shadow:0 18px 65px #32081266,0 0 0 2px #ffefe1a6;background:linear-gradient(#ffdfd0,#ffebdc);text-align:center}
+/* Cada escena ocupa 532 px del original. El reloj y los botones sustituyen
+   sus versiones impresas. La carta crece según el largo del mensaje. */
+.pic {
+  position:relative;
+  width:100%;
+  background:var(--art) no-repeat;
+  background-size:204.13534cqw auto;
+  background-position:var(--x,-.94cqw) var(--y,-.94cqw);
+}
+.cover {height:114.66cqw;cursor:pointer}
+.open, .head, .feet {--x:-103.196cqw}
+.open {height:140.4cqw}
+.party, .head {--y:-142.858cqw}
+.party {height:116.15cqw}
+.head {height:34.6cqw}
+.feet {--y:-215.41cqw;height:45.45cqw}
+footer{padding:2cqw 0 4cqw;background:linear-gradient(#ffd6bd,#ffede0);position:relative}
+footer:before{content:"";position:absolute;bottom:99%;left:0;right:0;height:.85cqw;background:linear-gradient(transparent,#ffd6bd)}
+time{display:block;font: bold 8.8cqw/1.1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+small{display:block;font:600 max(12px,2.8cqw)/1.6 system-ui;letter-spacing:.09em;text-transform:uppercase}
+button{cursor:pointer;color:#fff8e5;background:linear-gradient(#d61a29,#a0041a);border:1.5px solid #ffdfa0;border-radius:99px;font:italic bold max(20px,5cqw) Georgia;padding:1.6cqw 8cqw;min-height:46px;box-shadow:0 3px 9px #82121e45;transition:transform .2s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid #351623}
+#initial button{margin-top:2cqw}
+svg{vertical-align:-.15em;margin-right:.45em;width:1.12em;height:1em}
+[hidden]{display:none!important}
+section:not([hidden]){animation:enter .56s ease-out}
+@keyframes enter{from{opacity:.12;transform:translateY(12px)}}
+.seal,.flap{position:absolute;inset:0;background:inherit;pointer-events:none}
+.flap{clip-path:polygon(10.7% 53.1%,90% 53%,51% 83%);transform-origin:50% 53%;filter:drop-shadow(0 2px 4px #64050555)}
+.seal{clip-path:ellipse(9.5% 8% at 50.55% 78.4%);transform-origin:50.55% 78.4%;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.18)}}
+.go .flap{animation:lift .83s ease-in forwards}
+.go .seal{animation:drop .65s forwards}
+@keyframes lift{to{transform:perspective(800px) rotateX(169deg);filter:brightness(2)}}
+@keyframes drop{to{transform:translateY(25%) rotate(35deg);opacity:0}}
+.go:after,.open:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,white,#ffe49899 28%,transparent 65%);animation:shine 1.5s both}
+@keyframes shine{0%,100%{opacity:0}55%{opacity:1}}
+#letter {background:#a75146}
+.paper {
+  margin:0 7.7% 0 3.7%;
+  padding:2cqw 5.3cqw 1cqw;
+  background:linear-gradient(95deg,#f9d6bf,#ffe6d5 12%,#ffe8da 78%,#facbb8);
+  text-align:left;
+  overflow-wrap:break-word;
+}
+h1,.signature {color:#991827;font:bold max(22px,5.8cqw)/1.15 Carta,cursive}
+h1 {text-align:center;margin:0 0 .7em;text-wrap:balance;outline:none}
+p {font:max(21px,5cqw)/1.29 Carta,cursive;margin:0 0 .76em}
+.signature {text-align:right;margin:0;font-size:max(21px,5.1cqw)}
+#letter:not([hidden]) .paper {animation:ink .65s both}
+@keyframes ink{from{opacity:0;transform:translateY(7px)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:532px) and (orientation:portrait){
+  body{padding:0}
+  main{width:min(100%,max(320px,67svh))}
+  article{border-radius:1.8cqw}
+}
+body:has(#letter:not([hidden])) main {width:min(100%,532px)}
+@media(max-width:360px){time{font-size:8cqw}button{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
